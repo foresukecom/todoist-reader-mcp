@@ -4,7 +4,7 @@ Todoistで「後で読む」記事を管理するためのModel Context Protocol
 
 Pocketから移行する方や、AIアシスタントを使って読書リストを管理したい方に最適です。
 
-[English](README.md) | 日本語
+[English](README.en.md) | 日本語
 
 ## 機能
 
@@ -259,8 +259,8 @@ todoist-reader-mcp/
 │       └── bulk.go
 ├── go.mod
 ├── go.sum
-├── README.md
-├── README.ja.md
+├── README.md            # 日本語版README
+├── README.en.md         # 英語版README
 └── LICENSE
 ```
 

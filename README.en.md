@@ -4,6 +4,8 @@ A Model Context Protocol (MCP) server for managing your read-later articles in T
 
 Perfect for those migrating from Pocket or looking to manage their reading list with AI assistance.
 
+English | [日本語](README.md)
+
 ## Features
 
 ### Core Article Management
@@ -257,7 +259,8 @@ todoist-reader-mcp/
 │       └── bulk.go
 ├── go.mod
 ├── go.sum
-├── README.md
+├── README.md            # Japanese README
+├── README.en.md         # English README
 └── LICENSE
 ```
 
