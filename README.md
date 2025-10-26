@@ -36,23 +36,44 @@ Pocketから移行する方や、AIアシスタントを使って読書リスト
 
 ## インストール
 
-### 方法1: ソースからインストール
+### 方法1: Makefileを使ったビルド（推奨）
 ```bash
 # リポジトリをクローン
 git clone https://github.com/foresukecom/todoist-reader-mcp.git
 cd todoist-reader-mcp
 
-# サーバーをビルド
-go build -o todoist-reader-mcp ./cmd/server
+# 依存関係をインストール
+make install
+
+# macOS (Apple Silicon) 用にビルド
+make build-darwin
+
+# または、すべてのプラットフォーム用にビルド
+make build-all
+
+# PATHの通ったディレクトリに移動（任意）
+sudo mv todoist-reader-mcp-darwin-arm64 /usr/local/bin/todoist-reader-mcp
+```
+
+### 方法2: 手動ビルド
+```bash
+# リポジトリをクローン
+git clone https://github.com/foresukecom/todoist-reader-mcp.git
+cd todoist-reader-mcp
+
+# サーバーをビルド (macOS Apple Silicon用)
+GOOS=darwin GOARCH=arm64 go build -o todoist-reader-mcp ./cmd/server
 
 # PATHの通ったディレクトリに移動（任意）
 sudo mv todoist-reader-mcp /usr/local/bin/
 ```
 
-### 方法2: go installでインストール
+### 方法3: go installでインストール
 ```bash
 go install github.com/foresukecom/todoist-reader-mcp/cmd/server@latest
 ```
+
+詳細なビルド方法については [BUILD.md](BUILD.md) を参照してください。
 
 ## 設定
 

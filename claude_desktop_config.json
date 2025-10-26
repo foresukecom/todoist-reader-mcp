@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "todoist-reader": {
+      "command": "/path/to/todoist-reader-mcp/todoist-reader-mcp-darwin-arm64",
+      "env": {
+        "TODOIST_MCP_CONFIG": "/path/to/todoist-reader-mcp/config.toml"
+      }
+    }
+  }
+}

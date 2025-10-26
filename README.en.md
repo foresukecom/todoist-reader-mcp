@@ -36,23 +36,44 @@ English | [日本語](README.md)
 
 ## Installation
 
-### Option 1: Install from source
+### Option 1: Build with Makefile (Recommended)
 ```bash
 # Clone the repository
 git clone https://github.com/foresukecom/todoist-reader-mcp.git
 cd todoist-reader-mcp
 
-# Build the server
-go build -o todoist-reader-mcp ./cmd/server
+# Install dependencies
+make install
+
+# Build for macOS (Apple Silicon)
+make build-darwin
+
+# Or build for all platforms
+make build-all
+
+# Move to a directory in your PATH (optional)
+sudo mv todoist-reader-mcp-darwin-arm64 /usr/local/bin/todoist-reader-mcp
+```
+
+### Option 2: Manual build
+```bash
+# Clone the repository
+git clone https://github.com/foresukecom/todoist-reader-mcp.git
+cd todoist-reader-mcp
+
+# Build the server (for macOS Apple Silicon)
+GOOS=darwin GOARCH=arm64 go build -o todoist-reader-mcp ./cmd/server
 
 # Move to a directory in your PATH (optional)
 sudo mv todoist-reader-mcp /usr/local/bin/
 ```
 
-### Option 2: Install with go install
+### Option 3: Install with go install
 ```bash
 go install github.com/foresukecom/todoist-reader-mcp/cmd/server@latest
 ```
+
+See [BUILD.md](BUILD.md) for detailed build instructions.
 
 ## Configuration
 
