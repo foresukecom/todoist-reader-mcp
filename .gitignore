@@ -31,6 +31,5 @@ vendor/
 # Build artifacts
 dist/
 build/
-CLAUDE_DESKTOP_SETUP.md
 todoist-reader-mcp-darwin-arm64
 .claude
