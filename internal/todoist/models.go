@@ -31,3 +31,17 @@ type Project struct {
 	Name  string `json:"name"`
 	Color string `json:"color"`
 }
+
+// Comment represents a Todoist comment
+type Comment struct {
+	ID       string    `json:"id"`
+	TaskID   string    `json:"task_id"`
+	Content  string    `json:"content"`
+	PostedAt time.Time `json:"posted_at"`
+}
+
+// CreateCommentRequest represents a request to create a comment
+type CreateCommentRequest struct {
+	TaskID  string `json:"task_id"`
+	Content string `json:"content"`
+}
