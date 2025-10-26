@@ -4,7 +4,9 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"strings"
 
+	"github.com/foresukecom/todoist-reader-mcp/internal/scraper"
 	"github.com/foresukecom/todoist-reader-mcp/internal/todoist"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
@@ -72,6 +74,32 @@ func (s *Server) registerTools(mcpServer *server.MCPServer) error {
 	)
 
 	mcpServer.AddTool(getArticleByIDTool, s.handleGetArticleByID)
+
+	// Register get_article_content tool
+	getArticleContentTool := mcp.NewTool("get_article_content",
+		mcp.WithDescription("Fetch and extract the content of an article from its URL. Returns the article title and full text content for reading or summarization by Claude."),
+		mcp.WithString("task_id",
+			mcp.Required(),
+			mcp.Description("The Todoist task ID of the article"),
+		),
+	)
+
+	mcpServer.AddTool(getArticleContentTool, s.handleGetArticleContent)
+
+	// Register add_note_to_article tool
+	addNoteTool := mcp.NewTool("add_note_to_article",
+		mcp.WithDescription("Add a note or comment to a Todoist task/article. Use this to save summaries, thoughts, or any text as a comment on the task."),
+		mcp.WithString("task_id",
+			mcp.Required(),
+			mcp.Description("The Todoist task ID"),
+		),
+		mcp.WithString("note",
+			mcp.Required(),
+			mcp.Description("The note/comment text to add"),
+		),
+	)
+
+	mcpServer.AddTool(addNoteTool, s.handleAddNote)
 
 	return nil
 }
@@ -198,4 +226,110 @@ func formatTaskResponse(task *todoist.Task) string {
 	result += fmt.Sprintf("Completed: %v\n", task.IsCompleted)
 
 	return result
+}
+
+// handleGetArticleContent handles the get_article_content tool call
+func (s *Server) handleGetArticleContent(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+	// Extract task_id parameter
+	var taskID string
+	if args, ok := request.Params.Arguments.(map[string]any); ok {
+		if id, ok := args["task_id"].(string); ok {
+			taskID = id
+		}
+	}
+
+	if taskID == "" {
+		return mcp.NewToolResultError("task_id parameter is required"), nil
+	}
+
+	// Fetch task to get the URL
+	task, err := s.todoistClient.GetTask(taskID)
+	if err != nil {
+		return mcp.NewToolResultError(fmt.Sprintf("Failed to fetch task: %v", err)), nil
+	}
+
+	// Extract URL from description or content
+	url := extractURL(task)
+	if url == "" {
+		return mcp.NewToolResultError("No URL found in task description or content"), nil
+	}
+
+	// Fetch article content
+	article, err := scraper.FetchArticle(url)
+	if err != nil {
+		return mcp.NewToolResultError(fmt.Sprintf("Failed to fetch article: %v", err)), nil
+	}
+
+	// Format response with article content
+	response := fmt.Sprintf("# %s\n\n", article.Title)
+	response += fmt.Sprintf("**URL**: %s\n\n", article.URL)
+	response += fmt.Sprintf("**Task ID**: %s\n\n", taskID)
+	response += "---\n\n"
+	response += article.Content
+
+	return mcp.NewToolResultText(response), nil
+}
+
+// handleAddNote handles the add_note_to_article tool call
+func (s *Server) handleAddNote(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+	// Extract parameters
+	var taskID, note string
+	if args, ok := request.Params.Arguments.(map[string]any); ok {
+		if id, ok := args["task_id"].(string); ok {
+			taskID = id
+		}
+		if n, ok := args["note"].(string); ok {
+			note = n
+		}
+	}
+
+	if taskID == "" {
+		return mcp.NewToolResultError("task_id parameter is required"), nil
+	}
+	if note == "" {
+		return mcp.NewToolResultError("note parameter is required"), nil
+	}
+
+	// Add comment to task
+	comment, err := s.todoistClient.AddComment(taskID, note)
+	if err != nil {
+		return mcp.NewToolResultError(fmt.Sprintf("Failed to add note: %v", err)), nil
+	}
+
+	response := fmt.Sprintf("Successfully added note to task %s.\n\n", taskID)
+	response += fmt.Sprintf("Comment ID: %s\n\n", comment.ID)
+	response += fmt.Sprintf("Note content:\n%s", note)
+
+	return mcp.NewToolResultText(response), nil
+}
+
+// extractURL extracts a URL from a task's description or content
+func extractURL(task *todoist.Task) string {
+	// Check description first
+	if task.Description != "" {
+		if url := findFirstURL(task.Description); url != "" {
+			return url
+		}
+	}
+
+	// Check content
+	if task.Content != "" {
+		if url := findFirstURL(task.Content); url != "" {
+			return url
+		}
+	}
+
+	return ""
+}
+
+// findFirstURL finds the first URL in a string
+func findFirstURL(text string) string {
+	// Simple URL extraction - looks for http:// or https://
+	words := strings.Fields(text)
+	for _, word := range words {
+		if strings.HasPrefix(word, "http://") || strings.HasPrefix(word, "https://") {
+			return word
+		}
+	}
+	return ""
 }
