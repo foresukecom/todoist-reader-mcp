@@ -1,5 +1,6 @@
 # Binaries
 todoist-reader-mcp
+todoist-reader-mcp-*
 *.exe
 *.dll
 *.so
