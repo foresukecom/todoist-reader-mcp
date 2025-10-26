@@ -1,0 +1,13 @@
+# Todoist Reader MCP Server Configuration
+# Copy this file to config.toml and fill in your values
+
+[todoist]
+# Your Todoist API token
+# Get it from: https://todoist.com/prefs/integrations
+api_token = "your_todoist_api_token_here"
+
+# The Todoist project ID for your reading list
+# Find it by opening the project in a browser and looking at the URL:
+# https://todoist.com/app/project/1234567890
+# The number at the end is your project ID
+project_id = "your_project_id_here"

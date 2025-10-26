@@ -1,0 +1,35 @@
+# Binaries
+todoist-reader-mcp
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test binaries
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Configuration files with secrets
+config.toml
+
+# Dependency directories
+vendor/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# Build artifacts
+dist/
+build/
+CLAUDE_DESKTOP_SETUP.md
+todoist-reader-mcp-darwin-arm64
+.claude
