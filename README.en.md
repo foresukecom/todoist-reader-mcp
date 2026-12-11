@@ -29,7 +29,7 @@ English | [日本語](README.md)
 
 ## Prerequisites
 
-- Go 1.21 or higher
+- Go 1.21 or higher (with Nix, `direnv allow` or `nix develop` provides it; see [BUILD.md](BUILD.md))
 - A Todoist account
 - Todoist API token ([Get it here](https://todoist.com/prefs/integrations))
 - Claude Desktop or another MCP-compatible client
