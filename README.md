@@ -29,7 +29,7 @@ Pocketから移行する方や、AIアシスタントを使って読書リスト
 
 ## 必要要件
 
-- Go 1.21以上
+- Go 1.21以上（Nix を使う場合は `direnv allow` か `nix develop` で用意できます。詳しくは [BUILD.md](BUILD.md)）
 - Todoistアカウント
 - Todoist APIトークン（[ここから取得](https://todoist.com/prefs/integrations)）
 - Claude DesktopまたはMCP互換クライアント
@@ -240,7 +240,7 @@ Claude: [get_article_statisticsツールでインサイトを表示]
 
 ### 開発に必要な要件
 
-- Go 1.21以上
+- Go 1.21以上（Nix を使う場合は `direnv allow` か `nix develop` で用意できます。詳しくは [BUILD.md](BUILD.md)）
 - Git
 
 ### 開発環境のセットアップ

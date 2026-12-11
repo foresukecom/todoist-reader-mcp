@@ -33,3 +33,6 @@ dist/
 build/
 todoist-reader-mcp-darwin-arm64
 .claude
+
+# Nix / direnv
+.direnv/

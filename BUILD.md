@@ -141,24 +141,18 @@ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o todoist-reader-mcp-linux-amd64
 
 `CGO_ENABLED=0` で静的リンクされたバイナリを作成します（依存関係なしで実行可能）。
 
-## DevContainer での開発
+## Nix + direnv での開発
 
-このプロジェクトはVSCode DevContainerで動いている場合、コンテナ内でビルドされたバイナリはLinux用になります。
+開発環境は Nix flake と direnv で用意します。[Nix](https://nixos.org/)（flakes を有効化）と
+[direnv](https://direnv.net/) を入れたうえで、リポジトリ直下で一度だけ次を実行してください。
+以降はディレクトリに入るだけで Go と開発ツール（gopls・golangci-lint など）が使えます。
 
-macOS用のバイナリが必要な場合:
+```bash
+direnv allow   # direnv を使わない場合は nix develop
+```
 
-1. **DevContainer内でクロスコンパイル**:
-   ```bash
-   make build-darwin
-   ```
-
-2. **macOS上でバイナリを使用**:
-   ```bash
-   # macOSのターミナルで
-   cd /path/to/todoist-reader-mcp
-   chmod +x todoist-reader-mcp-darwin-arm64
-   ./todoist-reader-mcp-darwin-arm64
-   ```
+コンテナではなく手元の OS で動くので、macOS 上で `make build` すればそのまま macOS 用のバイナリができます。
+VS Code では [direnv 拡張](https://marketplace.visualstudio.com/items?itemName=mkhl.direnv)を入れると、エディタからも同じ Go を使えます。
 
 ## トラブルシューティング
 
